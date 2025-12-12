@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>MindAR ImageTracking — меню</title>
+
+  <style>
+    :root { color-scheme: dark; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: #0b0f19; color: #e8eefc;
+    }
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    }
+    .card {
+      width: min(560px, 100%);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 18px 16px;
+      backdrop-filter: blur(8px);
+    }
+    h1 { font-size: 18px; margin: 0 0 10px; }
+    p { margin: 10px 0; line-height: 1.4; color: rgba(232,238,252,0.9); }
+    .btns { display: grid; gap: 10px; margin-top: 14px; }
+    a.btn {
+      display: inline-flex;
+      justify-content: center; align-items: center;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #e8eefc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a.btn.primary {
+      background: #2563eb;
+      border-color: rgba(37,99,235,0.7);
+    }
+    .hint {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 196, 0, 0.10);
+      border: 1px solid rgba(255, 196, 0, 0.25);
+      color: rgba(255,255,255,0.92);
+      font-size: 14px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12.5px;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>MindAR ImageTracking + A‑Frame</h1>
+
+      <p>
+        Нажми “Запустить AR”, разреши доступ к камере и наведи телефон на картинку,
+        по которой собран файл <code>targets.mind</code>.
+      </p>
+
+      <div class="btns">
+        <a class="btn primary" href="./ar-scene.html">Запустить AR</a>
+        <a class="btn" href="./targets.mind" download>Скачать targets.mind</a>
+      </div>
+
+      <div id="httpsHint" class="hint" style="display:none;"></div>
+
+      <p style="opacity:.85; font-size: 13px; margin-top: 12px;">
+        Подсказка: камера в браузере обычно работает только на <b>HTTPS</b> (или <b>localhost</b>).
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const hint = document.getElementById('httpsHint');
+      const isLocalhost =
+        location.hostname === 'localhost' ||
+        location.hostname === '127.0.0.1' ||
+        location.hostname.endsWith('.local');
+
+      if (location.protocol !== 'https:' && !isLocalhost) {
+        hint.style.display = 'block';
+        hint.textContent =
+          '⚠️ Открыто не по HTTPS. На телефоне камера может не запуститься. Размести сайт на HTTPS (например GitHub Pages/Netlify/Vercel) или запускай с localhost.';
+      }
+    })();
+  </script>
+</body>
+</html>
